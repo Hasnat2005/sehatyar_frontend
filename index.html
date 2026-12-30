@@ -2750,9 +2750,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
  #patient-reviews .col-span-4,#patient-reviews .col-span-8,#faq .col-span-4,#faq .col-span-8{grid-column:1/-1}
  #patient-reviews .grid-cols-12{min-height:0!important;gap:14px!important}
  #faq .grid-cols-12{gap:12px!important}
- #app-download .page-container>div{flex-direction:column;min-height:0!important;padding:4px 20px 16px!important}
+ #app-download>.page-container>div{flex-direction:column;min-height:0!important;padding:4px 20px 16px!important}
  #app-download .w-\[52\%\]{width:100%;padding:16px 0 8px!important}
- #app-download .page-container>div>div.absolute{position:relative;right:auto!important;top:0!important;width:480px!important;height:430px!important;flex:none}
+ #app-download>.page-container>div>div.absolute{position:relative;right:auto!important;top:0!important;width:480px!important;height:430px!important;flex:none}
  #app-download{padding-top:0!important}
  #app-download>div{margin-bottom:0!important;padding:16px 0;width:90%}
  #app-download>footer{padding:24px 0!important}
@@ -2799,7 +2799,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
  .faq-panel{padding-right:0!important}
  /* app and footer */
  #app-download h2{font-size:clamp(20px,6vw,30px)!important}
- #app-download .page-container>div>div.absolute{zoom:.62}
+ #app-download>.page-container>div>div.absolute{zoom:.62}
  footer .col-span-9{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
  footer h3{white-space:normal!important}
  footer li,footer li a,footer p{font-size:13px!important;overflow-wrap:anywhere}
@@ -2837,19 +2837,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 @media (max-width:767px){
  #reviews-cards-grid{flex-direction:column;overflow:visible;flex:1}
  .review-card{flex:1 1 auto}
- #app-download .page-container>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:14px 14px 40px!important}
+ #app-download>.page-container>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:14px 14px 40px!important}
  #app-download .w-\[52\%\]{display:contents}
  #app-download h2{grid-column:1/-1;font-size:clamp(18px,5.2vw,24px)!important;margin-bottom:10px}
  #app-download .w-\[52\%\]>div:nth-of-type(1){grid-column:1/-1;gap:2px 12px;margin-bottom:8px}
  #app-download .w-\[52\%\]>div:nth-of-type(2){grid-column:1;flex-direction:column;align-items:flex-start;gap:8px}
- #app-download .page-container>div>div.absolute{grid-column:2;grid-row:3;zoom:.4!important}
+ #app-download>.page-container>div>div.absolute{grid-column:2;grid-row:3;zoom:.4!important}
  footer .col-span-9{gap:10px 12px}
  footer li,footer li a,footer p,footer nav a{font-size:12px!important;line-height:1.4}
  footer h3{font-size:13px!important}
  footer .border-t,footer .border-t>div{flex-direction:column!important;align-items:flex-start!important;flex-wrap:nowrap}
- #app-download .page-container>div{row-gap:6px;padding-top:22px!important}
+ #app-download>.page-container>div{row-gap:6px;padding-top:22px!important}
 }
-@media (min-width:440px) and (max-width:767px){#app-download .page-container>div>div.absolute{zoom:.55!important}}
+@media (min-width:440px) and (max-width:767px){#app-download>.page-container>div>div.absolute{zoom:.55!important}}
 /* portrait phones and tablets: a tighter crop of the same photo, so both faces show */
 @media (max-width:1023px) and (orientation:portrait){
  #hero>img.hero-bg-img,#hero>div[aria-hidden]:not(#search-focus-overlay){display:none!important}
@@ -2906,6 +2906,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 /* thin light edge so the purple letters stay readable on dark backgrounds */
 .hero-logo,footer img[alt="Sehatyar"]{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 6px rgba(255,255,255,.55))}
 @media (max-width:1199px){.hero-logo{height:32px!important}}
+</style>
+<style id="ios-fix">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:767px){#app-download>.page-container>div>div.absolute{zoom:1!important;transform:scale(.4);transform-origin:top center;margin:0 -144px -258px!important}}
+@media (min-width:440px) and (max-width:767px){#app-download>.page-container>div>div.absolute{transform:scale(.55);margin:0 -108px -193px!important}}
 </style>
 <div id="menu-shade"></div>
 <aside id="menu-drawer" aria-label="Menu"><button type="button" class="close" aria-label="Close menu">&times;</button></aside>
